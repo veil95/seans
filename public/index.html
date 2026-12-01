@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e11">
+  <meta name="description" content="Подберите фильм на вечер всей компанией и узнайте, на что согласны все.">
+  <title>Сеанс — выберите фильм вместе</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="/" aria-label="Сеанс, главная">
+      <span class="brand-mark" aria-hidden="true"></span> сеанс<span class="brand-dot">.</span>
+    </a>
+  </header>
+
+  <main class="wrap" id="landing">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Что смотрим<br><em>сегодня?</em></h1>
+        <p>Добавьте любимые фильмы, проголосуйте вслепую и выберите кино, которое готовы посмотреть все.</p>
+      </div>
+    </section>
+
+    <div class="landing-grid">
+      <section class="panel entry" aria-labelledby="entry-title">
+        <h2 id="entry-title">Начните сеанс</h2>
+        <div class="switch" aria-label="Действие с комнатой">
+          <button type="button" data-mode="create" aria-pressed="true">Создать комнату</button>
+          <button type="button" data-mode="join" aria-pressed="false">Войти по коду</button>
+        </div>
+        <form id="entry-form">
+          <div class="field-grid">
+            <label>Твоё имя
+              <input id="player-name" name="name" type="text" required maxlength="30" autocomplete="off" placeholder="Например, Саша">
+            </label>
+            <label id="code-field" hidden>Код комнаты
+              <input id="room-code" name="code" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Код из 6 знаков">
+            </label>
+          </div>
+          <button class="button primary full" id="entry-submit" type="submit">Создать комнату</button>
+        </form>
+        <p class="feedback" id="entry-error" role="alert" hidden></p>
+      </section>
+
+      <section class="how" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">Как это работает</h2>
+        <ol>
+          <li><strong>Соберите друзей</strong><span>Поделитесь ссылкой или кодом комнаты.</span></li>
+          <li><strong>Добавьте любимые фильмы</strong><span>Сервис подберёт варианты с учётом вкуса каждого.</span></li>
+          <li><strong>Голосуйте вслепую</strong><span>Фильм откроется, когда все скажут ему «да».</span></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <main class="wrap room" id="room-view" hidden>
+    <section class="room-heading">
+      <p class="eyebrow">Комната <span id="code-display"></span></p>
+      <h1 id="room-title" tabindex="-1"></h1>
+      <p id="room-description"></p>
+    </section>
+    <p class="feedback" id="room-error" role="alert" hidden></p>
+    <p class="connection" id="connection" role="status" hidden>Связь с сервером прервалась. Обновляем комнату…</p>
+
+    <div class="room-grid">
+      <section class="panel room-content" id="room-content" aria-label="Текущий этап"></section>
+      <aside class="panel room-sidebar" id="room-sidebar" aria-label="Участники и приглашение"></aside>
+    </div>
+  </main>
+  <footer class="wrap film-sources" id="film-sources" aria-label="Источники каталога" hidden>
+    <p id="wikidata-credit" hidden>Данные о фильмах из <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata</a>.</p>
+    <p id="tmdb-credit" hidden>
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src="/assets/tmdb-logo.svg" width="28" height="28" alt="TMDB"></a>
+      This product uses the TMDB API but is not endorsed or certified by TMDB.
+    </p>
+  </footer>
+  <noscript><p class="wrap feedback">Включи JavaScript, чтобы войти в комнату.</p></noscript>
+</body>
+</html>

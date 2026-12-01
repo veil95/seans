@@ -1,0 +1,24 @@
+{
+  "name": "seans",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Учебный проект на JavaScript, TypeScript и NestJS для выбора фильма с друзьями",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "dev": "npm run build && npm start",
+    "import:films": "node scripts/import-wikidata.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.8.0"
+  }
+}
